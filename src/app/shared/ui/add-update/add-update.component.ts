@@ -1,0 +1,43 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { HeaderComponent } from '../header/header.component';
+import { CustomInputComponent } from '../custom-input/custom-input.component';
+import { IonContent, IonAvatar, IonIcon, IonButton } from '@ionic/angular/standalone';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Product } from 'src/app/models/product';
+import { User } from 'src/app/models/user';
+
+@Component({
+    selector: 'app-add-update',
+    templateUrl: './add-update.component.html',
+    styleUrls: ['./add-update.component.scss'],
+    imports: [HeaderComponent, CustomInputComponent, IonContent, IonAvatar, IonIcon, IonButton, ReactiveFormsModule]
+})
+export class AddUpdateComponent implements OnInit {
+    @Input() product: Product
+    form = new FormGroup({
+        id: new FormControl(''),
+        image: new FormControl('', Validators.required),
+        name: new FormControl('', [Validators.required, Validators.minLength(6)]),
+        price: new FormControl('', [Validators.required, Validators.min(0)]),
+        soldUnits: new FormControl('', [Validators.required, Validators.min(0)])
+    })
+
+    user = {} as User;
+    constructor() {
+        this.product = { id: '', image: '', name: '', price: 0, soldUnits: 0 };
+    }
+
+    ngOnInit() { }
+
+    setNumberInputs() {
+
+    }
+
+    submit() {
+
+    }
+
+    takeImage() {
+
+    }
+}

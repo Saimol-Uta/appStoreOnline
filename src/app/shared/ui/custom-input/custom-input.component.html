@@ -1,0 +1,14 @@
+<ion-item class="custom-input" lines="none">
+    @if(icon) {
+    <ion-icon slot="start" [name]="icon"></ion-icon>
+    }
+    <ion-input [type]="type" [autocomplete]="autocomplete" [label]="label" [formControl]="control"
+        labelPlacement="floating">
+    </ion-input>
+
+    @if (isPassword) {
+    <ion-button fill="clear" slot="end" (click)="showOrHidePassword()" shape="round">
+        <ion-icon slot="icon-only" [name]="hide ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+    </ion-button>
+    }
+</ion-item>
