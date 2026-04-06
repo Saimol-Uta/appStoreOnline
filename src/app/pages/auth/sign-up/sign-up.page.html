@@ -1,13 +1,18 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>signUp</ion-title>
-  </ion-toolbar>
-</ion-header>
+<app-header title="Registro" backbutton="/auth"></app-header>
+<ion-content>
+    <div class="d-flex-center">
+        <form [formGroup]="form" class="auth-form" (ngSubmit)="submit()" (keypress.enter)="submit()">
+            <app-logo></app-logo>
+            <app-custom-input autocomplete="name" icon="person-outline" [control]="form.controls.name" type="text"
+                label="Nombre completo"></app-custom-input>
+            <app-custom-input autocomplete="email" icon="mail-outline" [control]="form.controls.email" type="email"
+                label="Correo electrónico"></app-custom-input>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">signUp</ion-title>
-    </ion-toolbar>
-  </ion-header>
+            <app-custom-input icon="lock-closed-outline" [control]="form.controls.password" type="password"
+                label="Contraseña"></app-custom-input>
+            <ion-button expand="block" mode="ios" class="submit" type="submit" [disabled]="form.invalid">Registrarse
+                <ion-icon slot="end" name="person-add-outline"></ion-icon> </ion-button>
+
+        </form>
+    </div>
 </ion-content>

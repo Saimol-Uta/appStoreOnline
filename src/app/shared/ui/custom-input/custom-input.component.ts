@@ -1,6 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { IonItem, IonIcon, IonInput, IonButton } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { mailOutline, shieldHalfOutline, shieldOutline, lockClosedOutline, logInOutline, personAddOutline, personOutline, eyeOffOutline, eyeOutline } from "ionicons/icons";
 
 
 @Component({
@@ -20,7 +22,7 @@ export class CustomInputComponent implements OnInit {
     hide: boolean = true;
 
     constructor() {
-        if (this.type === 'password') this.isPassword = true;
+        this.registryIcons();
     }
 
     showOrHidePassword() {
@@ -32,6 +34,12 @@ export class CustomInputComponent implements OnInit {
         }
     }
 
-    ngOnInit() { }
+    registryIcons() {
+        addIcons({ shieldOutline, mailOutline, lockClosedOutline, logInOutline, personAddOutline, personOutline, eyeOffOutline, eyeOutline })
+    }
+
+    ngOnInit() {
+        if (this.type === 'password') this.isPassword = true;
+    }
 
 }
