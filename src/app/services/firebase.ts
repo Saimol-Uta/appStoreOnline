@@ -70,4 +70,11 @@ export class Firebase {
         const collectionRef = collection(this.firestore, path);
         return addDoc(collectionRef, data);
     }
+
+    //storage
+    uploadImage(path?: string, dataUrl?: string) {
+        // const storage = getStorage();
+        // const storageRef = ref(storage, path);
+        // return uploadString(storageRef, dataUrl, 'data_url');
+    }
 }

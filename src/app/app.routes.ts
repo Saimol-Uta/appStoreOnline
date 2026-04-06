@@ -22,4 +22,12 @@ export const routes: Routes = [
         path: 'sign-up',
         loadComponent: () => import('./pages/auth/sign-up/sign-up.page').then(m => m.SignUpPage)
     },
+  {
+    path: 'list',
+    loadComponent: () => import('./home/list/list.page').then( m => m.ListPage)
+  },
+  {
+    path: 'profile',
+    loadComponent: () => import('./home/profile/profile.page').then( m => m.ProfilePage)
+  },
 ];

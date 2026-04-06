@@ -53,7 +53,7 @@ export class Utils {
         this.modalCtrl.dismiss(data);
     }
 
-    saveInLocalStorage(key: string, value: string) {
+    saveInLocalStorage(key: string, value: any) {
         return localStorage.setItem(key, JSON.stringify(value));
     }
 
