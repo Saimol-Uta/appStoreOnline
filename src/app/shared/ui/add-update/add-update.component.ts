@@ -19,7 +19,7 @@ export class AddUpdateComponent implements OnInit {
     form = new FormGroup({
         id: new FormControl(''),
         image: new FormControl(''),
-        name: new FormControl('', [Validators.required, Validators.minLength(6)]),
+        name: new FormControl('', [Validators.required, Validators.minLength(1)]),
         price: new FormControl(0, [Validators.required, Validators.min(0)]),
         soldUnits: new FormControl(0, [Validators.required, Validators.min(0)]),
     })
@@ -43,6 +43,7 @@ export class AddUpdateComponent implements OnInit {
     }
 
     submit() {
+        // TODO: Validar que el producto no tenga otro con el mismo nombre
         if (this.form.valid) {
             if (this.product) this.updateProduct()
             else this.addProduct()
@@ -53,8 +54,37 @@ export class AddUpdateComponent implements OnInit {
 
     }
 
-    updateProduct() {
+    async updateProduct() {
+        let path = `users/${this.user.uid}/products/${this.form.value.id}`
+        const loading = await this.utilsSrv.showLoading()
+        loading.present()
 
+        let dataUrl = this.form.value.image
+        let imagePath = `${this.user.uid}/${Date.now()}l`
+        let imageUrl = 'url'
+
+        this.form.controls.image.setValue(imageUrl)
+
+        this.firebaseSrv.updateDocument(path, this.form.value).then(async res => {
+            this.utilsSrv.dissmissModal({ success: true })
+            this.utilsSrv.showToast({
+                message: 'Producto actualizado exitosamente',
+                color: 'primary',
+                duration: 2000,
+                position: 'middle',
+                icon: 'person-circle-outline'
+            }).catch(error => {
+                this.utilsSrv.showToast({
+                    message: error.message,
+                    color: 'danger',
+                    duration: 2000,
+                    position: 'middle',
+                    icon: 'alert-circle-outline'
+                })
+            }).finally(() => {
+                loading.dismiss()
+            })
+        })
     }
 
     async addProduct() {
@@ -72,7 +102,7 @@ export class AddUpdateComponent implements OnInit {
         this.firebaseSrv.addDocument(path, this.form.value).then(async res => {
             this.utilsSrv.dissmissModal({ success: true })
             this.utilsSrv.showToast({
-                message: 'Registro exitoso',
+                message: 'Producto agregado exitosamente',
                 color: 'primary',
                 duration: 2000,
                 position: 'middle',

@@ -55,7 +55,50 @@ export class ListPage implements OnInit {
         if (success) this.getProducts()
     }
 
-    deleteProduct(item: Product) {
+    async deleteProduct(item: Product) {
+        const alert = await this.utilsSrv.showAlert({
+            header: 'Eliminar producto',
+            message: `¿Seguro que deseas eliminar "${item.name}"?`,
+            buttons: [
+                {
+                    text: 'Cancelar',
+                    role: 'cancel'
+                },
+                {
+                    text: 'Eliminar',
+                    role: 'destructive'
+                }
+            ]
+        })
+        await alert.present()
+
+        const { role } = await alert.onDidDismiss()
+        if (role !== 'destructive') return
+
+        let path = `users/${this.user().uid}/products/${item.id}`
+        const loading = await this.utilsSrv.showLoading()
+        await loading.present()
+
+        this.firebaseSrv.deleteDocument(path).then(() => {
+            this.getProducts()
+            this.utilsSrv.showToast({
+                message: 'Producto eliminado exitosamente',
+                color: 'primary',
+                duration: 2000,
+                position: 'middle',
+                icon: 'checkmark-circle-outline'
+            })
+        }).catch(error => {
+            this.utilsSrv.showToast({
+                message: error.message,
+                color: 'danger',
+                duration: 2000,
+                position: 'middle',
+                icon: 'alert-circle-outline'
+            })
+        }).finally(() => {
+            loading.dismiss()
+        })
 
     }
 
@@ -69,7 +112,7 @@ export class ListPage implements OnInit {
             next: (res: any) => {
                 this.products = res
                 this.loading = false
-                sub.unsubscribe
+                sub.unsubscribe()
             }
         })
     }

@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { IonItem, IonIcon, IonInput, IonButton } from '@ionic/angular/standalone';
-import { addIcons } from 'ionicons';
-import { mailOutline, shieldHalfOutline, shieldOutline, lockClosedOutline, logInOutline, createOutline, personAddOutline, personOutline, eyeOffOutline, eyeOutline, add } from "ionicons/icons";
+// import { addIcons } from 'ionicons';
+// import { mailOutline, shieldHalfOutline, shieldOutline, lockClosedOutline, logInOutline, createOutline, personAddOutline, personOutline, eyeOffOutline, eyeOutline, add } from "ionicons/icons";
 
 
 @Component({
@@ -35,7 +35,7 @@ export class CustomInputComponent implements OnInit {
     }
 
     registryIcons() {
-        addIcons({ shieldOutline, mailOutline, lockClosedOutline, logInOutline, createOutline, personAddOutline, personOutline, eyeOffOutline, eyeOutline, add })
+        // addIcons({ shieldOutline, mailOutline, lockClosedOutline, logInOutline, createOutline, personAddOutline, personOutline, eyeOffOutline, eyeOutline, add })
     }
 
     ngOnInit() {
