@@ -50,22 +50,32 @@ export class AddUpdateComponent implements OnInit {
         }
     }
 
-    takeImage() {
-
-    }
-
     async updateProduct() {
-        let path = `users/${this.user.uid}/products/${this.form.value.id}`
+        const path = `users/${this.user.uid}/products/${this.form.value.id}`
         const loading = await this.utilsSrv.showLoading()
-        loading.present()
+        await loading.present()
 
-        let dataUrl = this.form.value.image
-        let imagePath = `${this.user.uid}/${Date.now()}l`
-        let imageUrl = 'url'
+        const previousImage = this.product?.image ?? ''
+        const imageValue = (this.form.value.image ?? '') as string
+        let imageUrl = imageValue
+        let uploadedImage = false
 
-        this.form.controls.image.setValue(imageUrl)
+        try {
+            if (imageValue.startsWith('data:image')) {
+                const imagePath = `${this.user.uid}/${Date.now()}`
+                imageUrl = await this.firebaseSrv.uploadImage(imagePath, imageValue)
+                uploadedImage = true
+            }
 
-        this.firebaseSrv.updateDocument(path, this.form.value).then(async res => {
+            await this.firebaseSrv.updateDocument(path, {
+                ...this.form.value,
+                image: imageUrl
+            })
+
+            if (previousImage && previousImage !== imageUrl) {
+                await this.firebaseSrv.deleteFile(previousImage).catch(() => null)
+            }
+
             this.utilsSrv.dissmissModal({ success: true })
             this.utilsSrv.showToast({
                 message: 'Producto actualizado exitosamente',
@@ -73,19 +83,30 @@ export class AddUpdateComponent implements OnInit {
                 duration: 2000,
                 position: 'middle',
                 icon: 'person-circle-outline'
-            }).catch(error => {
-                this.utilsSrv.showToast({
-                    message: error.message,
-                    color: 'danger',
-                    duration: 2000,
-                    position: 'middle',
-                    icon: 'alert-circle-outline'
-                })
-            }).finally(() => {
-                loading.dismiss()
             })
-        })
+        } catch (error: any) {
+            if (uploadedImage) {
+                await this.firebaseSrv.deleteFile(imageUrl).catch(() => null)
+            }
+
+            this.utilsSrv.showToast({
+                message: error.message,
+                color: 'danger',
+                duration: 2000,
+                position: 'middle',
+                icon: 'alert-circle-outline'
+            })
+        } finally {
+            loading.dismiss()
+        }
     }
+
+    async takeImage() {
+        const imageUrl = (await this.utilsSrv.takeImage('Imagen del producto')).dataUrl;
+        if (imageUrl) this.form.controls.image.setValue(imageUrl);
+    }
+
+
 
     async addProduct() {
         let path = `users/${this.user.uid}/products`
@@ -94,7 +115,7 @@ export class AddUpdateComponent implements OnInit {
 
         let dataUrl = this.form.value.image
         let imagePath = `${this.user.uid}/${Date.now()}l`
-        let imageUrl = 'url'
+        let imageUrl = await this.firebaseSrv.uploadImage(imagePath, dataUrl as string)
 
         this.form.controls.image.setValue(imageUrl)
         delete this.form.value.id

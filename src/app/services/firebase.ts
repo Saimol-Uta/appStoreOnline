@@ -73,8 +73,17 @@ export class Firebase {
 
     //storage
     uploadImage(path?: string, dataUrl?: string) {
-        // const storage = getStorage();
-        // const storageRef = ref(storage, path);
-        // return uploadString(storageRef, dataUrl, 'data_url');
+        return uploadString(ref(getStorage(), path!), dataUrl!, 'data_url').then(() => {
+            return getDownloadURL(ref(getStorage(), path!))
+        });
     }
+
+    async getFilePath(url: string) {
+        return ref(getStorage(), url).fullPath;
+    }
+
+    deleteFile(path: string) {
+        return deleteObject(ref(getStorage(), path));
+    }
+
 }

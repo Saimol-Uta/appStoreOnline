@@ -75,11 +75,19 @@ export class ListPage implements OnInit {
         const { role } = await alert.onDidDismiss()
         if (role !== 'destructive') return
 
-        let path = `users/${this.user().uid}/products/${item.id}`
+        const path = `users/${this.user().uid}/products/${item.id}`
         const loading = await this.utilsSrv.showLoading()
         await loading.present()
 
-        this.firebaseSrv.deleteDocument(path).then(() => {
+        try {
+            console.log('Deleting document at path:', path) // Debug log
+            await this.firebaseSrv.deleteDocument(path)
+
+            if (item.image) {
+                await this.firebaseSrv.deleteFile(item.image).catch(() => null)
+            }
+
+            await this.firebaseSrv.deleteDocument(path)
             this.getProducts()
             this.utilsSrv.showToast({
                 message: 'Producto eliminado exitosamente',
@@ -88,7 +96,7 @@ export class ListPage implements OnInit {
                 position: 'middle',
                 icon: 'checkmark-circle-outline'
             })
-        }).catch(error => {
+        } catch (error: any) {
             this.utilsSrv.showToast({
                 message: error.message,
                 color: 'danger',
@@ -96,9 +104,9 @@ export class ListPage implements OnInit {
                 position: 'middle',
                 icon: 'alert-circle-outline'
             })
-        }).finally(() => {
+        } finally {
             loading.dismiss()
-        })
+        }
 
     }
 
